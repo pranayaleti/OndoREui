@@ -39,7 +39,7 @@ right. Nothing will look different for about 30 days after a listing goes live.
 | Business name | Ondo Real Estate |
 | Also known as | Ondo RE |
 | Phone | +1-408-538-0420 |
-| Email | info@ondorealestate.com |
+| Email | ondorealestate@gmail.com |
 | Website | https://www.ondorealestate.com/ |
 | Address line 1 | 2701 N Thanksgiving Way |
 | Address line 2 | Lehi, UT 84043 |

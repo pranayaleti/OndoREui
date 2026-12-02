@@ -127,4 +127,4 @@ npm run analyze:bundle  # Bundle size analysis
 ---
 
 *Ondo Real Estate · 2701 N Thanksgiving Way, Lehi, UT 84043*
-*Phone: +1-408-538-0420 · info@ondorealestate.com · https://ondorealestate.com*
+*Phone: +1-408-538-0420 · ondorealestate@gmail.com · https://ondorealestate.com*

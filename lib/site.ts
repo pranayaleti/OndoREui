@@ -227,26 +227,31 @@ export const SITE_GEO = {
   longitude: -111.8952,
 } as const
 
-// Centralized emails used across the app
+// One inbox for every channel. ondorealestate.com has no MX records, so
+// role addresses like info@ondorealestate.com bounce; do not reintroduce them
+// until mail routing exists for the domain. The keys stay so callers can keep
+// naming the channel they mean.
+export const SITE_INBOX = "ondorealestate@gmail.com"
+
 export const SITE_EMAILS = {
-  primary: "info@ondorealestate.com",
-  info: "info@ondorealestate.com",
-  support: "help@ondorealestate.com",
-  media: "media@ondorealestate.com",
-  investors: "investors@ondorealestate.com",
-  accessibility: "accessibility@ondorealestate.com",
-  privacy: "privacy@ondorealestate.com",
-  legal: "legal@ondorealestate.com",
-  notary: "notary@ondorealestate.com",
-  loanSigning: "loanSigning@ondorealestate.com",
-  estatePlanning: "estatePlanning@ondorealestate.com",
-  i9Verification: "i9Verification@ondorealestate.com",
-  generalNotarization: "generalNotarization@ondorealestate.com",
-  realEstate: "realEstate@ondorealestate.com",
-  mortgage: "mortgage@ondorealestate.com",
-  refinance: "refinance@ondorealestate.com",
-  heloc: "heloc@ondorealestate.com",
-  mortgagePackage: "mortgagePackage@ondorealestate.com",
+  primary: SITE_INBOX,
+  info: SITE_INBOX,
+  support: SITE_INBOX,
+  media: SITE_INBOX,
+  investors: SITE_INBOX,
+  accessibility: SITE_INBOX,
+  privacy: SITE_INBOX,
+  legal: SITE_INBOX,
+  notary: SITE_INBOX,
+  loanSigning: SITE_INBOX,
+  estatePlanning: SITE_INBOX,
+  i9Verification: SITE_INBOX,
+  generalNotarization: SITE_INBOX,
+  realEstate: SITE_INBOX,
+  mortgage: SITE_INBOX,
+  refinance: SITE_INBOX,
+  heloc: SITE_INBOX,
+  mortgagePackage: SITE_INBOX,
 }
 
 

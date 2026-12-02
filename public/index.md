@@ -45,10 +45,7 @@ The manager / owner / tenant portal lives at https://app.ondorealestate.com (log
 - Phone: +1-408-538-0420
 - Address: 2701 N Thanksgiving Way, Lehi, UT 84043
 - Hours: Mon–Fri 9:00 AM – 5:00 PM MT
-- General inquiries: info@ondorealestate.com
-- Mortgage: mortgage@ondorealestate.com
-- Notary: notary@ondorealestate.com
-- Investor relations: investors@ondorealestate.com
+- Email: ondorealestate@gmail.com
 - Scheduling: https://calendly.com/scheduleondo/30min
 
 ---

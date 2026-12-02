@@ -7,7 +7,7 @@ const input: ContactCardInput = {
   organization: "Ondo Real Estate",
   title: "Founder",
   phone: "+14085380420",
-  email: "info@ondorealestate.com",
+  email: "ondorealestate@gmail.com",
   url: "https://www.ondorealestate.com/links/",
   address: { street: "2701 N Thanksgiving Way", city: "Lehi", region: "UT", postalCode: "84043", country: "US" },
   note: "Buy, sell, finance and manage property in Utah; call or text anytime.",
@@ -23,7 +23,7 @@ describe("buildContactCard", () => {
     expect(lines).toContain("ORG:Ondo Real Estate")
     expect(lines).toContain("TITLE:Founder")
     expect(lines).toContain("TEL;TYPE=CELL,VOICE:+14085380420")
-    expect(lines).toContain("EMAIL;TYPE=INTERNET:info@ondorealestate.com")
+    expect(lines).toContain("EMAIL;TYPE=INTERNET:ondorealestate@gmail.com")
     expect(lines).toContain("URL:https://www.ondorealestate.com/links/")
     expect(lines).toContain("ADR;TYPE=WORK:;;2701 N Thanksgiving Way;Lehi;UT;84043;US")
     expect(lines.at(-2)).toBe("END:VCARD")

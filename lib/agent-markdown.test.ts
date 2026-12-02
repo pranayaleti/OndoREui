@@ -47,7 +47,7 @@ describe("first-party Markdown twins", () => {
     expect(md).toContain("owner_rental_services")
     expect(md).toContain("vendor_maintenance")
     expect(md).toContain("current_resident")
-    expect(md).toContain("info@ondorealestate.com")
+    expect(md).toContain("ondorealestate@gmail.com")
     expect(md).toContain(LLMS_DISCLOSURES_BLOCK)
   })
 

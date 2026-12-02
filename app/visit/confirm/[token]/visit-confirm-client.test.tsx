@@ -65,7 +65,7 @@ describe("VisitConfirmClient status handling", () => {
   it("uses the site contact email on a dead link", async () => {
     mockFetchSequence({ status: 404 })
     render(<VisitConfirmClient token="abc" />)
-    const link = await screen.findByRole("link", { name: "info@ondorealestate.com" })
-    expect(link).toHaveAttribute("href", "mailto:info@ondorealestate.com")
+    const link = await screen.findByRole("link", { name: "ondorealestate@gmail.com" })
+    expect(link).toHaveAttribute("href", "mailto:ondorealestate@gmail.com")
   })
 })

@@ -207,7 +207,7 @@ describe("/links page", () => {
     render(<LinksPage />)
     expect(screen.getByRole("link", { name: "Email Ondo" })).toHaveAttribute(
       "href",
-      "mailto:info@ondorealestate.com",
+      "mailto:ondorealestate@gmail.com",
     )
     expect(screen.getByRole("link", { name: "Call Ondo" })).toHaveAttribute("href", "tel:+14085380420")
     expect(screen.getByRole("link", { name: "Text Ondo" })).toHaveAttribute("href", "sms:+14085380420")

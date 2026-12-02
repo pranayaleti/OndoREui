@@ -30,7 +30,7 @@ See the [WebMCP alignment notes](https://github.com/pranayaleti/OndoREui/blob/ma
 ## For binding decisions
 
 - Application flow (invite-required): https://app.ondorealestate.com/login
-- Contact leasing: info@ondorealestate.com · +1-408-538-0420
+- Contact leasing: ondorealestate@gmail.com · +1-408-538-0420
 
 ---
 ## Required disclosures

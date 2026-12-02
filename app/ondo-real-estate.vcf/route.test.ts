@@ -8,7 +8,7 @@ describe("/ondo-real-estate.vcf", () => {
     const card = (await response.text()).replace(/\r\n /g, "")
     expect(card).toContain("FN:Pranay Reddy Aleti")
     expect(card).toContain("TEL;TYPE=CELL,VOICE:+14085380420")
-    expect(card).toContain("EMAIL;TYPE=INTERNET:info@ondorealestate.com")
+    expect(card).toContain("EMAIL;TYPE=INTERNET:ondorealestate@gmail.com")
     expect(card).toContain("URL:https://www.ondorealestate.com/links/")
     expect(card).toMatch(/PHOTO;ENCODING=b;TYPE=JPEG:\/9j\//)
   })

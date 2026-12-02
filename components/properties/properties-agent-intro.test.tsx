@@ -8,6 +8,6 @@ describe("PropertiesAgentIntro", () => {
     const text = container.textContent ?? ""
     expect(text).toContain("Apply from a listing page when applications are open")
     expect(text).not.toMatch(/invitation/i)
-    expect(screen.getByRole("link", { name: /info@/i })).toBeTruthy()
+    expect(screen.getByRole("link", { name: /ondorealestate@gmail\.com/i })).toBeTruthy()
   })
 })

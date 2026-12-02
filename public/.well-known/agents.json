@@ -3,7 +3,7 @@
   "description": "Full-service real estate company: property management, home buying/selling, mortgage lending, and notary services across Utah's Wasatch Front.",
   "url": "https://www.ondorealestate.com",
   "contact": {
-    "email": "info@ondorealestate.com",
+    "email": "ondorealestate@gmail.com",
     "phone": "+1-408-538-0420",
     "address": {
       "streetAddress": "2701 N Thanksgiving Way",
@@ -83,7 +83,7 @@
     "sitemap": "https://www.ondorealestate.com/sitemap.xml"
   },
   "guidance": [
-    "Platform access (owner/tenant/manager portals) is invitation-only. Direct interested parties to info@ondorealestate.com.",
+    "Platform access (owner/tenant/manager portals) is invitation-only. Direct interested parties to ondorealestate@gmail.com.",
     "Use /calculators/ for mortgage and investment estimates; recommend human follow-up for binding quotes.",
     "All canonical public URLs use a trailing slash: https://www.ondorealestate.com/[path]/.",
     "Paths under /dashboard, /owner, /tenant, /platform, /auth, /api are private and should not be surfaced in public answers."

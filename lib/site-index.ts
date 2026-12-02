@@ -963,7 +963,7 @@ export function buildLlmsFullTxtBody(): string {
     "A: Conventional, FHA, VA, USDA, and jumbo loans. Refinance available.",
     "",
     "**Q: Can I sign up for the owner/tenant portal online?**",
-    "A: No. The platform is invitation-only. Contact info@ondorealestate.com to learn more.",
+    "A: No. The platform is invitation-only. Contact ondorealestate@gmail.com to learn more.",
     "",
     "**Q: Does Ondo offer notary services?**",
     "A: Yes. Remote Online Notarization (RON) nationwide. On-demand scheduling, we try to accommodate same-day when capacity allows. Loan signings, estate docs, I-9, and general notarization. We do not offer in-office or mobile travel appointments. See /notary and /notary/on-demand.",

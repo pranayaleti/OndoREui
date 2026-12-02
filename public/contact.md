@@ -17,20 +17,9 @@ canonical: https://www.ondorealestate.com/contact/
 - **Hours**: Mon–Fri 9:00 AM – 5:00 PM MT
 - **Scheduling (Calendly, 30 min)**: https://calendly.com/scheduleondo/30min
 
-## Email channels
+## Email
 
-- General inquiries: info@ondorealestate.com
-- Support: help@ondorealestate.com
-- Mortgage: mortgage@ondorealestate.com
-- Refinance: refinance@ondorealestate.com
-- Real estate brokerage: realEstate@ondorealestate.com
-- Notary (scheduling / RON): notary@ondorealestate.com
-- Loan signings: loanSigning@ondorealestate.com
-- Investor relations: investors@ondorealestate.com
-- Media / press: media@ondorealestate.com
-- Accessibility: accessibility@ondorealestate.com
-- Privacy concerns: privacy@ondorealestate.com
-- Legal: legal@ondorealestate.com
+- All inquiries (buying, selling, loans, notary, privacy, press, legal): ondorealestate@gmail.com
 
 ## WebMCP tools on this page
 

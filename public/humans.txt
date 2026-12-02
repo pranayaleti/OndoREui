@@ -3,7 +3,7 @@
 Company: Ondo Real Estate
 Site: https://www.ondorealestate.com
 Location: Lehi, UT, USA
-Contact: info@ondorealestate.com
+Contact: ondorealestate@gmail.com
 
 /* THANKS */
 
