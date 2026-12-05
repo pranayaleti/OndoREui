@@ -12,7 +12,9 @@ import {
   SITE_ADDRESS_REGION,
   SITE_ADDRESS_POSTAL_CODE,
   MLO_LICENSE_LIVE,
+  RE_LICENSE_LIVE,
   nmlsIdentification,
+  realEstateServicesDisclosure,
 } from "@/lib/site"
 import { usePwaInstall } from "@/lib/pwa/install-context"
 import { usePathname } from "next/navigation"
@@ -350,6 +352,12 @@ const Footer = memo(() => {
       {/* Bottom Footer */}
       <div className="bg-background py-4">
         <div className="container mx-auto px-4">
+          {/* Utah ads by a licensee name the brokerage and its office on every page (R162-2f-401h). */}
+          {RE_LICENSE_LIVE ? (
+            <p className="mb-4 text-center text-xs text-foreground/70 md:text-left">
+              {realEstateServicesDisclosure(true)}
+            </p>
+          ) : null}
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-foreground/70">
             <div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
               <p>© {new Date().getFullYear()} Ondo Real Estate. All rights reserved.</p>

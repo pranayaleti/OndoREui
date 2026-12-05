@@ -100,6 +100,17 @@ describe("findLicenseClaims per license line", () => {
     expect(findLicenseClaims("<h1>Pranay Reddy Aleti, Utah real estate agent</h1>", "html", state).map((c) => c.line)).toEqual(["re"])
   })
 
+  it("catches the Dec 2026 Equity copy shapes while the real estate switch is off", () => {
+    for (const html of [
+      "<p>In November 2026 I became a licensed Utah real estate agent, and I work out of Equity.</p>",
+      "<p>Real estate services are provided by Pranay Reddy Aleti, a Utah licensed real estate sales agent with Equity.</p>",
+      "<p>I'm a Utah licensed real estate agent with Equity.</p>",
+    ]) {
+      expect(findLicenseClaims(html, "html", off).map((c) => c.line)).toContain("re")
+      expect(findLicenseClaims(html, "html", { ...off, re: true })).toEqual([])
+    }
+  })
+
   it("tags every claim with its license line", () => {
     const claims = findLicenseClaims("<p>As a Utah real estate agent and loan officer (NMLS #2699085), I help.</p>", "html", off)
     expect(new Set(claims.map((c) => c.line))).toEqual(new Set(["re", "mlo"]))

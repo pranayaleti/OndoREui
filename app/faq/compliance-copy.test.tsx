@@ -4,17 +4,25 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { FAIR_HOUSING_STATEMENT } from "@/lib/rental-application"
 import LicensingPage from "@/app/licensing/page"
+import { findLicenseClaims } from "@/lib/license-claims"
 
 const read = (rel: string) => readFileSync(join(process.cwd(), rel), "utf8")
 
 describe("licensing page", () => {
-  it("uses the reviewed Fair Housing statement and the NMLS gate wording", () => {
+  it("uses the reviewed Fair Housing statement and says the mortgage license is not active", () => {
     const { container } = render(<LicensingPage />)
     const text = container.textContent ?? ""
     expect(text).toContain(FAIR_HOUSING_STATEMENT)
     expect(text).toMatch(/sexual orientation/)
     expect(text).toMatch(/source of income/i)
-    expect(text).toContain("NMLS ID on file")
+    // Until MLO_LICENSE_LIVE the card claims no NMLS registration and no lender status.
+    expect(text).toContain("I've passed the Utah mortgage loan originator exam, and my license is not active yet.")
+    expect(text).toContain("Ondo does not take loan applications, quote rates or arrange loans")
+    expect(text).not.toMatch(/Equal Housing Lender|NMLS ID on file/)
+    // Until NOTARY_COMMISSION_LIVE the notary card says the commission is in progress.
+    expect(text).toContain("My Utah notary commission is in progress.")
+    expect(text).not.toMatch(/performed by commissioned notaries public/)
+    expect(findLicenseClaims(container.innerHTML, "html")).toEqual([])
   })
 })
 

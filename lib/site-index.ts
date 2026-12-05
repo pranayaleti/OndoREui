@@ -24,6 +24,7 @@ import {
   SITE_LENDER_NAME,
   SITE_LOAN_OFFICER,
   SITE_RE_LICENSE_NUMBER,
+  realEstateServicesDisclosure,
 } from "@/lib/site"
 import { FOUNDED_MONTH_LABEL, FOUNDED_YEAR } from "@/lib/social-proof-stats"
 import { FOUNDER_PROFILE_PATH, getFounder } from "@/lib/team-data"
@@ -157,7 +158,7 @@ export const LLMS_DISCLOSURES_BLOCK = [
   "",
   `Loan information is provided by Ondo Real Estate (${nmlsIdentification()}). This is not a commitment to lend, a loan approval, or an offer of credit. Rates, terms, and payments shown are estimates for illustration only, are not a quote, and are subject to credit approval, underwriting, and market conditions. Equal Housing Lender.`,
   "",
-  "Real estate services provided by Ondo Real Estate. Information is deemed reliable but is not guaranteed and should be independently verified. Equal Housing Opportunity.",
+  `${realEstateServicesDisclosure()} Information is deemed reliable but is not guaranteed and should be independently verified. Equal Housing Opportunity.`,
   "",
   "Automated home-value or rent figures on this site are estimates generated from available data. They are not an appraisal, a broker price opinion, or a comparative market analysis, and should not be relied upon as a statement of value.",
   "",
@@ -761,12 +762,13 @@ export function buildWhoRunsOndoLines(live: boolean | LicensingState = LICENSING
       : []),
   ]
   const pending = [...(state.re ? [] : ["real estate"]), ...(state.mlo ? [] : ["mortgage"])]
+  const notaryPending = state.notary ? "" : " Notary commission in progress."
   const licensing =
     titles.length === 0
-      ? "Real estate and mortgage licensing in progress; check the licensing page before relying on a licensed service."
+      ? `Real estate and mortgage licensing in progress.${notaryPending} Check the licensing page before relying on a licensed service.`
       : `${titles.join(" and ").replace(/^./, (c) => c.toUpperCase())}.${
           pending.length ? ` ${pending.join(" and ").replace(/^./, (c) => c.toUpperCase())} licensing in progress.` : ""
-        }`
+        }${notaryPending}`
   return [
     "## Who runs Ondo",
     `- ${founder.name}, founder. After over a decade in full stack software engineering, and a Utah homeowner since 2019, Pranay started OndoSoft (a software consultancy) in May 2022 and founded Ondo Real Estate in ${FOUNDED_MONTH_LABEL} ${FOUNDED_YEAR}.`,

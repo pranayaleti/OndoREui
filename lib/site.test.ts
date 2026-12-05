@@ -25,6 +25,7 @@ import {
   NOTARY_COMMISSION_LIVE,
   licensingState,
   blankFieldsForLiveLicenses,
+  realEstateServicesDisclosure,
   nmlsConsumerAccessUrl,
   SITE_COMPANY_NMLS_ID,
   SITE_LOAN_OFFICER,
@@ -113,12 +114,7 @@ describe("NMLS identification gate", () => {
 
   it("lists every licensing placeholder still empty, by constant name", () => {
     if (!LICENSING_LIVE)
-      expect(missingLicensingFields()).toEqual([
-      "SITE_COMPANY_NMLS_ID",
-      "SITE_RE_LICENSE_NUMBER",
-      "SITE_BROKERAGE_NAME",
-      "SITE_LENDER_NAME",
-    ])
+      expect(missingLicensingFields()).toEqual(["SITE_COMPANY_NMLS_ID", "SITE_LENDER_NAME"])
     expect(
       missingLicensingFields({
         SITE_COMPANY_NMLS_ID: "123456",
@@ -166,6 +162,7 @@ describe("per-license switches", () => {
     expect(blankFieldsForLiveLicenses({ re: true, mlo: false, notary: false }, blanks)).toEqual([
       "SITE_RE_LICENSE_NUMBER",
       "SITE_BROKERAGE_NAME",
+      "SITE_BROKERAGE_OFFICE_ADDRESS",
     ])
     expect(blankFieldsForLiveLicenses({ re: false, mlo: true, notary: false }, blanks)).toEqual([
       "SITE_COMPANY_NMLS_ID",
@@ -177,9 +174,23 @@ describe("per-license switches", () => {
     expect(
       blankFieldsForLiveLicenses(
         { re: true, mlo: true, notary: true },
-        { SITE_COMPANY_NMLS_ID: "1", SITE_RE_LICENSE_NUMBER: "RE-1", SITE_BROKERAGE_NAME: "B", SITE_LENDER_NAME: "L", SITE_NOTARY_COMMISSION_NUMBER: "N" },
+        {
+          SITE_COMPANY_NMLS_ID: "1",
+          SITE_RE_LICENSE_NUMBER: "RE-1",
+          SITE_BROKERAGE_NAME: "B",
+          SITE_BROKERAGE_OFFICE_ADDRESS: "A",
+          SITE_LENDER_NAME: "L",
+          SITE_NOTARY_COMMISSION_NUMBER: "N",
+        },
       ),
     ).toEqual([])
+  })
+
+  it("names the agent, brokerage and office in the real estate disclosure only once that license is live", () => {
+    expect(realEstateServicesDisclosure(false)).toBe("Real estate services provided by Ondo Real Estate.")
+    expect(realEstateServicesDisclosure(true, { name: "Test Realty", officeAddress: "1 Main St, Sandy, UT 84094" })).toBe(
+      "Real estate services are provided by Pranay Reddy Aleti, a Utah licensed real estate sales agent with Test Realty, 1 Main St, Sandy, UT 84094. Ondo Real Estate is the name of my platform and is not a real estate brokerage.",
+    )
   })
 
   it("links the individual NMLS Consumer Access record", () => {

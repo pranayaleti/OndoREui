@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 import { FOUNDER_PROFILE_PATH, FOUNDER_SLUG, founderRoleLabel, getFounder } from "./team-data"
-import { LICENSING_LIVE, SITE_BROKERAGE_NAME, SITE_COMPANY_NMLS_ID, SITE_LENDER_NAME, SITE_RE_LICENSE_NUMBER } from "./site"
+import { MLO_LICENSE_LIVE, SITE_BROKERAGE_NAME, SITE_COMPANY_NMLS_ID, SITE_LENDER_NAME, SITE_RE_LICENSE_NUMBER } from "./site"
 
 describe("founder record", () => {
   it("is the listed team member with a profile path under /about/team/", () => {
@@ -13,15 +13,14 @@ describe("founder record", () => {
     expect(founder.sameAs).toEqual([])
   })
 
-  it("carries the NMLS ID and the site's licensing values, blank until licensing", () => {
+  it("carries the NMLS ID and the site's licensing values, the lender blank until the mortgage license", () => {
     expect(getFounder().licenses).toEqual({
       realEstate: { number: SITE_RE_LICENSE_NUMBER, brokerageName: SITE_BROKERAGE_NAME },
       mortgage: { nmlsId: "2699085", lenderName: SITE_LENDER_NAME, lenderNmlsId: SITE_COMPANY_NMLS_ID },
     })
-    if (!LICENSING_LIVE) expect(getFounder().licenses).toEqual({
-      realEstate: { number: "", brokerageName: "" },
-      mortgage: { nmlsId: "2699085", lenderName: "", lenderNmlsId: "" },
-    })
+    // The real estate values are filled (owner, 2026-12-05) while RE_LICENSE_LIVE is still off: what
+    // keeps them off the pages is each page's switch, and the build's license-claim scan on the number.
+    if (!MLO_LICENSE_LIVE) expect(getFounder().licenses?.mortgage).toEqual({ nmlsId: "2699085", lenderName: "", lenderNmlsId: "" })
   })
 
   it("adds the license titles to the role line only when live", () => {

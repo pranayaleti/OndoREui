@@ -4,7 +4,7 @@ import Link from "next/link"
 import { PageBanner } from "@/components/page-banner"
 import SEO from "@/components/seo"
 import { generateBreadcrumbJsonLd } from "@/lib/seo"
-import { SITE_URL, SITE_PHONE, SITE_EMAILS, pageTitleText } from "@/lib/site"
+import { LICENSING, SITE_BROKERAGE_NAME, SITE_URL, SITE_PHONE, SITE_EMAILS, pageTitleText } from "@/lib/site"
 import { ContactLeadForm } from "@/components/contact/contact-lead-form"
 import { ContactPageForm } from "@/components/contact/contact-page-form"
 import { CalendlyInlineEmbed } from "@/components/contact/calendly-inline-embed"
@@ -13,10 +13,16 @@ import { Mail, MessageCircle, Phone } from "lucide-react"
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/page-canonical"
 import { analyticsAttributes } from "@/lib/analytics"
 
+// Once the real estate license is live the page speaks for one licensed agent, so the description
+// stops offering a loan officer (the mortgage license goes live separately).
+const DESCRIPTION = LICENSING.re
+  ? "Questions about renting, buying, selling or managing a home in Utah? Call, text or book a time that works. Replies within one business day."
+  : "Talk to a Utah agent, loan officer or property manager. Call, text or book a time that works. We reply within one business day."
+const OG_TITLE = LICENSING.re ? "Contact Ondo Real Estate in Utah" : "Contact Ondo Real Estate: Utah Agents & Lenders"
+
 export const metadata = {
   title: "Contact Us",
-  description:
-    "Talk to a Utah agent, loan officer or property manager. Call, text or book a time that works. We reply within one business day.",
+  description: DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/contact/`,
     // First-party Markdown twin for AI agents. Also served on-the-fly via
@@ -25,8 +31,8 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    title: pageTitleText("Contact Ondo Real Estate: Utah Agents & Lenders"),
-    description: "Talk to a Utah agent, loan officer or property manager. Call, text or book a time that works. We reply within one business day.",
+    title: pageTitleText(OG_TITLE),
+    description: DESCRIPTION,
     url: `${SITE_URL}/contact`,
     images: DEFAULT_OG_IMAGES,
   },
@@ -55,6 +61,23 @@ export default function ContactPage() {
 
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
+          {LICENSING.re ? (
+            <div className="mx-auto mb-10 max-w-2xl space-y-3 text-foreground/80 md:max-w-6xl">
+              <p className="text-lg">
+                Questions about renting, buying, selling or managing a home in Utah? Send me a note and I&apos;ll get
+                back to you within one business day.
+              </p>
+              <p className="text-sm text-foreground/70">
+                I&apos;m a Utah licensed real estate agent with {SITE_BROKERAGE_NAME}.
+                {LICENSING.mlo
+                  ? null
+                  : " Mortgage questions are welcome, but I'm not taking loan applications until my license is active."}
+                {LICENSING.notary
+                  ? null
+                  : " My notary commission is in progress, so notarizations start once it's active."}
+              </p>
+            </div>
+          ) : null}
           <div className="max-w-2xl mx-auto grid gap-10 md:grid-cols-2 md:max-w-6xl md:gap-12 md:items-start">
             <div>
               <h2 className="text-xl font-semibold dark:text-foreground mb-4">

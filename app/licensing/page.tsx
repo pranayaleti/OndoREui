@@ -2,10 +2,12 @@
 // Legal copy translation requires jurisdiction-specific counsel review; the en
 // page is authoritative until then. Reviewed by the license-compliance-guard
 // agent. Do not add NMLS IDs or brokerage license numbers inline. Each line of business
-// reads its own switch in lib/site.ts: the NMLS wording comes from nmlsIdentification()
-// ("NMLS ID on file" until MLO_LICENSE_LIVE and SITE_COMPANY_NMLS_ID are set), the real
-// estate license number renders with RE_LICENSE_LIVE, the notary commission with
-// NOTARY_COMMISSION_LIVE. Fair Housing wording comes from FAIR_HOUSING_STATEMENT.
+// reads its own switch in lib/site.ts: until MLO_LICENSE_LIVE the mortgage card says the
+// license is not active and drops "Equal Housing Lender"; once live it uses nmlsIdentification().
+// The real estate card (brokerage, office, agent license number) and the property management
+// card render with RE_LICENSE_LIVE. Until NOTARY_COMMISSION_LIVE the notary card says the
+// commission is in progress and that no notarizations are performed; once live it prints the number.
+// Fair Housing wording comes from FAIR_HOUSING_STATEMENT.
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Building2, Landmark, ScrollText, ShieldCheck } from "lucide-react"
@@ -26,7 +28,9 @@ import {
   SITE_ADDRESS_REGION,
   SITE_ADDRESS_POSTAL_CODE,
   SITE_BROKERAGE_NAME,
+  SITE_BROKERAGE_OFFICE_ADDRESS,
   SITE_NOTARY_COMMISSION_NUMBER,
+  SITE_PROPERTY_MANAGEMENT_COMPANY,
   SITE_RE_LICENSE_NUMBER,
   UTAH_DIVISION_OF_REAL_ESTATE_URL,
   UTAH_NOTARY_SEARCH_URL,
@@ -36,8 +40,10 @@ import {
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/page-canonical"
 
 const title = pageTitleText(`Licensing & Disclosures | ${SITE_NAME}`)
-const description =
-  "Real estate brokerage, property management, and mortgage licensing disclosures for Ondo Real Estate. Equal Housing Lender / Equal Housing Opportunity."
+// "Equal Housing Lender" belongs to the mortgage license and waits for MLO_LICENSE_LIVE.
+const description = `Real estate brokerage, property management, and mortgage licensing disclosures for Ondo Real Estate. ${
+  LICENSING.mlo ? "Equal Housing Lender / Equal Housing Opportunity." : "Equal Housing Opportunity."
+}`
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -49,7 +55,7 @@ export const metadata: Metadata = {
 }
 
 export default function LicensingPage() {
-  const lastUpdated = "September 30, 2026"
+  const lastUpdated = "December 5, 2026"
 
   return (
     <main className="min-h-screen">
@@ -76,12 +82,20 @@ export default function LicensingPage() {
               <p className="text-sm text-foreground/70">
                 Last updated: <strong>{lastUpdated}</strong>
               </p>
-              <p className="mx-auto mt-4 max-w-2xl text-foreground/70">
-                Ondo Real Estate offers multiple regulated services under one
-                brand. Each line of business is licensed separately, and licensing is
-                in progress. This page says where each one stands and points you
-                to the state registries where you can verify it.
-              </p>
+              {LICENSING.re ? (
+                <p className="mx-auto mt-4 max-w-2xl text-foreground/70">
+                  Each service below is licensed separately. This page says where
+                  each one stands and points you to the state registries where you
+                  can verify it.
+                </p>
+              ) : (
+                <p className="mx-auto mt-4 max-w-2xl text-foreground/70">
+                  Ondo Real Estate offers multiple regulated services under one
+                  brand. Each line of business is licensed separately, and licensing is
+                  in progress. This page says where each one stands and points you
+                  to the state registries where you can verify it.
+                </p>
+              )}
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -89,16 +103,17 @@ export default function LicensingPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <Building2 className="h-6 w-6 text-primary" aria-hidden="true" />
-                    Real estate brokerage
+                    {LICENSING.re ? "Real estate" : "Real estate brokerage"}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-foreground/80">
                   {LICENSING.re ? (
                     <p>
-                      Brokerage services (buyer representation, seller
-                      representation, and listing services) are offered through{" "}
-                      {SITE_BROKERAGE_NAME}. Utah real estate sales agent license
-                      #{SITE_RE_LICENSE_NUMBER}, verifiable with the{" "}
+                      Buyer representation, seller representation and listing
+                      services are provided by Pranay Reddy Aleti, a Utah licensed
+                      real estate sales agent affiliated with {SITE_BROKERAGE_NAME},{" "}
+                      {SITE_BROKERAGE_OFFICE_ADDRESS}. Agent license:{" "}
+                      {SITE_RE_LICENSE_NUMBER}. You can verify it with the{" "}
                       <a
                         href={UTAH_DIVISION_OF_REAL_ESTATE_URL}
                         target="_blank"
@@ -130,29 +145,41 @@ export default function LicensingPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-foreground/80">
-                  <p>
-                    Loan information is provided by {SITE_NAME} ({nmlsIdentification()}).
-                    Any calculators, estimates, or examples shown on
-                    this site are <strong>not a commitment to lend</strong>, a
-                    loan approval, or an offer of credit. Rates, terms, and
-                    payments are estimates for illustration only, are not a
-                    quote, and are subject to credit approval, underwriting,
-                    and market conditions.
-                  </p>
-                  <p>
-                    <strong>Equal Housing Lender.</strong> Verify the current
-                    NMLS registration for {SITE_NAME} and any individual loan
-                    originator on{" "}
-                    <a
-                      href="https://www.nmlsconsumeraccess.org/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
-                    >
-                      NMLS Consumer Access
-                    </a>
-                    .
-                  </p>
+                  {LICENSING.mlo ? (
+                    <>
+                      <p>
+                        Loan information is provided by {SITE_NAME} ({nmlsIdentification()}).
+                        Any calculators, estimates, or examples shown on
+                        this site are <strong>not a commitment to lend</strong>, a
+                        loan approval, or an offer of credit. Rates, terms, and
+                        payments are estimates for illustration only, are not a
+                        quote, and are subject to credit approval, underwriting,
+                        and market conditions.
+                      </p>
+                      <p>
+                        <strong>Equal Housing Lender.</strong> Verify the current
+                        NMLS registration for {SITE_NAME} and any individual loan
+                        originator on{" "}
+                        <a
+                          href="https://www.nmlsconsumeraccess.org/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                        >
+                          NMLS Consumer Access
+                        </a>
+                        .
+                      </p>
+                    </>
+                  ) : (
+                    <p>
+                      I&apos;ve passed the Utah mortgage loan originator exam, and my
+                      license is not active yet. Until it is, Ondo does not take loan
+                      applications, quote rates or arrange loans, and the calculators
+                      and guides here are for education only. My NMLS ID will be
+                      listed here once my license is active.
+                    </p>
+                  )}
                 </CardContent>
               </Card>
 
@@ -164,24 +191,35 @@ export default function LicensingPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-foreground/80">
-                  <p>
-                    Property management services are offered in Utah as Ondo
-                    Real Estate while brokerage licensing is in progress.
-                    Utah&rsquo;s separate property
-                    manager license, created by the Utah Real Estate Licensing
-                    and Practices Act and amended in the 2026 general session,
-                    becomes available January 1, 2027; Ondo will hold that
-                    credential as required once the Division of Real Estate
-                    finalizes its rules. Fees, contract terms, and
-                    cancellation policies are published on our{" "}
-                    <Link
-                      href="/pricing"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
-                    >
-                      pricing page
-                    </Link>
-                    .
-                  </p>
+                  {LICENSING.re ? (
+                    <p>
+                      {SITE_PROPERTY_MANAGEMENT_COMPANY
+                        ? `Management of rental homes owned by others is provided through ${SITE_PROPERTY_MANAGEMENT_COMPANY}, under its broker's supervision.`
+                        : "Property management for other owners is coming soon through Equity's property management team."}{" "}
+                      Utah&rsquo;s new property manager license takes effect January
+                      1, 2027, and I&rsquo;ll update this page as the Division
+                      finalizes its rules.
+                    </p>
+                  ) : (
+                    <p>
+                      Property management services are offered in Utah as Ondo
+                      Real Estate while brokerage licensing is in progress.
+                      Utah&rsquo;s separate property
+                      manager license, created by the Utah Real Estate Licensing
+                      and Practices Act and amended in the 2026 general session,
+                      becomes available January 1, 2027; Ondo will hold that
+                      credential as required once the Division of Real Estate
+                      finalizes its rules. Fees, contract terms, and
+                      cancellation policies are published on our{" "}
+                      <Link
+                        href="/pricing"
+                        className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      >
+                        pricing page
+                      </Link>
+                      .
+                    </p>
+                  )}
                   <p>
                     Tenant screening is applied consistently across applicants
                     against documented criteria and in accordance with the
@@ -199,24 +237,43 @@ export default function LicensingPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-foreground/80">
-                  <p>
-                    Notary and remote online notarization (RON) services are
-                    performed by commissioned notaries public. Utah notary
-                    commissions are issued by the Utah Lieutenant Governor and
-                    are searchable on the{" "}
-                    <a
-                      href={UTAH_NOTARY_SEARCH_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
-                    >
-                      state&rsquo;s notary registry
-                    </a>
-                    .
-                    {LICENSING.notary ? ` Utah notary public commission #${SITE_NOTARY_COMMISSION_NUMBER}.` : ""}{" "}
-                    Notary services are separate from and do not constitute
-                    legal advice.
-                  </p>
+                  {LICENSING.notary ? (
+                    <p>
+                      Notary and remote online notarization (RON) services are
+                      performed by commissioned notaries public. Utah notary
+                      commissions are issued by the Utah Lieutenant Governor and
+                      are searchable on the{" "}
+                      <a
+                        href={UTAH_NOTARY_SEARCH_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      >
+                        state&rsquo;s notary registry
+                      </a>
+                      . Utah notary public commission #{SITE_NOTARY_COMMISSION_NUMBER}.
+                      Notary services are separate from and do not constitute
+                      legal advice.
+                    </p>
+                  ) : (
+                    <p>
+                      My Utah notary commission is in progress. Until it&rsquo;s
+                      active, Ondo doesn&rsquo;t perform notarizations, including
+                      remote online notarization (RON). Utah notary commissions
+                      are issued by the Utah Lieutenant Governor; mine will be
+                      listed here once it&rsquo;s issued, and you&rsquo;ll be able
+                      to verify it on the{" "}
+                      <a
+                        href={UTAH_NOTARY_SEARCH_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      >
+                        state&rsquo;s notary registry
+                      </a>
+                      .
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>

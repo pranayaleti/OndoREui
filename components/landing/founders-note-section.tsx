@@ -2,8 +2,43 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { LazyImage } from "@/components/lazy-image"
 import { FOUNDED_YEAR } from "@/lib/social-proof-stats"
+import { LICENSING, SITE_BROKERAGE_NAME, type LicensingState } from "@/lib/site"
 
-export function FoundersNoteSection() {
+const licensingLink = (
+  <Link href="/licensing" className="text-primary underline underline-offset-4">
+    licensing page
+  </Link>
+)
+
+/** "My mortgage license and notary commission aren't active yet, and the " for whatever is still pending. */
+function pendingLead(licensing: LicensingState): string {
+  const pending = [
+    ...(licensing.mlo ? [] : ["mortgage license"]),
+    ...(licensing.notary ? [] : ["notary commission"]),
+  ]
+  if (pending.length === 0) return "The "
+  return `My ${pending.join(" and ")} ${pending.length === 1 ? "isn't" : "aren't"} active yet, and the `
+}
+
+/** The one line under the note that says where each license stands; each license reads its own switch. */
+function LicensingLine({ licensing }: { licensing: LicensingState }) {
+  if (!licensing.re) {
+    return (
+      <>
+        Real estate and mortgage licensing{licensing.notary ? " is" : " and my notary commission are"} in progress.
+        Where each line of business stands is on the {licensingLink}.
+      </>
+    )
+  }
+  return (
+    <>
+      I&apos;m a licensed Utah real estate agent with {SITE_BROKERAGE_NAME}. {pendingLead(licensing)}
+      {licensingLink} shows where each service stands.
+    </>
+  )
+}
+
+export function FoundersNoteSection({ licensing = LICENSING }: { licensing?: LicensingState } = {}) {
   return (
     <section className="bg-card py-16 text-foreground dark:bg-[var(--gradient-overlay)]" aria-labelledby="founder-note-heading">
       <div className="container mx-auto px-4">
@@ -29,11 +64,7 @@ export function FoundersNoteSection() {
               dollar, every repair and every lease in one place, and you can call me when something is off.
             </p>
             <p className="mb-6 max-w-3xl text-sm text-foreground/60">
-              Real estate and mortgage licensing is in progress. Where each line of business stands is on the{" "}
-              <Link href="/licensing" className="text-primary underline underline-offset-4">
-                licensing page
-              </Link>
-              .
+              <LicensingLine licensing={licensing} />
             </p>
             <Button asChild variant="outline">
               <Link href="/founders-letter">Read the full letter</Link>

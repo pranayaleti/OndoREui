@@ -318,6 +318,12 @@ describe("Who runs Ondo", () => {
     expect(loan).toMatch(/^- Point of contact[^\n]*Loan officer \(NMLS 2699085/m)
     expect(loan).toMatch(/Real estate licensing in progress/)
     expect(loan).not.toMatch(/real estate agent \(license/)
+    // The notary commission is reported pending on its own until NOTARY_COMMISSION_LIVE.
+    expect(agent).toMatch(/Mortgage licensing in progress\. Notary commission in progress\./)
+    expect(buildWhoRunsOndoLines({ re: false, mlo: false, notary: false }).join("\n")).toMatch(
+      /Real estate and mortgage licensing in progress\. Notary commission in progress\. Check the licensing page/,
+    )
+    expect(buildWhoRunsOndoLines({ re: true, mlo: false, notary: true }).join("\n")).not.toMatch(/Notary commission in progress/)
   })
 
   it("adds the one-role-per-deal rule once both licenses are live, and the commission once commissioned", () => {

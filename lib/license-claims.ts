@@ -21,7 +21,7 @@ import {
 export type LicenseLine = keyof LicensingState
 export type LicenseClaim = { rule: string; line: LicenseLine; excerpt: string }
 
-const RE_TITLE = String.raw`(?:real estate agent|realtor)`
+const RE_TITLE = String.raw`(?:real estate (?:sales )?agent|realtor)`
 const MLO_TITLE = String.raw`(?:loan officer|loan originator)`
 const NOTARY_TITLE = String.raw`(?:notary public|notary|signing agent)`
 
@@ -55,7 +55,7 @@ function titleRules(line: LicenseLine, title: string): Rule[] {
       rule: "first-person-title",
       line,
       pattern: new RegExp(
-        String.raw`\b(?:As|I'm|I am|I work as)\s+(?:a|an|your)\s+(?:licensed\s+)?(?:Utah[- ]licensed\s+|Utah\s+)?(?:licensed\s+)?${title}\b`,
+        String.raw`\b(?:As|I'm|I am|I work as|I became|I've become|I have become)\s+(?:a|an|your)\s+(?:licensed\s+)?(?:Utah[- ]licensed\s+|Utah\s+)?(?:licensed\s+)?${title}\b`,
         "i",
       ),
       scan: "text",

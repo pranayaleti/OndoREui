@@ -134,10 +134,24 @@ export const SITE_COMPANY_NMLS_ID = "" as string
  *   and fair housing disclosures), app/moving-to-utah/page.test.tsx,
  *   components/properties/listing-investor-worksheet.test.tsx.
  */
-/** Utah real estate sales agent license number (Division of Real Estate). */
-export const SITE_RE_LICENSE_NUMBER = "" as string
-/** Brokerage the real estate license is affiliated with. */
-export const SITE_BROKERAGE_NAME = "" as string
+/** Utah real estate sales agent license number (Division of Real Estate), supplied by the owner 2026-12-05. */
+export const SITE_RE_LICENSE_NUMBER = "14207700-SA00" as string
+/**
+ * Brokerage the real estate license is affiliated with, exactly as the Division of Real Estate
+ * lists it (R162-2f-401h(4)); confirmed by the owner 2026-12-05. Active since 2026-11-17.
+ */
+export const SITE_BROKERAGE_NAME = "Equity Real Estate" as string
+/**
+ * Equity Real Estate - Advantage branch office, from Tony Ketterling's signature (2026-12-01).
+ * The brokerage's address, not Ondo's: SITE_ADDRESS is a separate, unverified placeholder.
+ */
+export const SITE_BROKERAGE_OFFICE_ADDRESS = "1218 East 7800 South #102, Sandy, UT 84094" as string
+/**
+ * Equity's property management company, exact legal name. Managing other owners' homes has to run
+ * through it (Candice, 2026-11-19). Blank until the owner is set up there; while blank, copy says
+ * property management for other owners is coming soon instead of naming a company.
+ */
+export const SITE_PROPERTY_MANAGEMENT_COMPANY = "" as string
 /** Mortgage company sponsoring the NMLS license; its NMLS ID is SITE_COMPANY_NMLS_ID. */
 export const SITE_LENDER_NAME = "" as string
 /** Utah notary public commission number (Office of the Lieutenant Governor); blank until supplied. */
@@ -169,17 +183,37 @@ export function blankFieldsForLiveLicenses(
     SITE_COMPANY_NMLS_ID,
     SITE_RE_LICENSE_NUMBER,
     SITE_BROKERAGE_NAME,
+    SITE_BROKERAGE_OFFICE_ADDRESS,
     SITE_LENDER_NAME,
     SITE_NOTARY_COMMISSION_NUMBER,
   },
 ): string[] {
   const required = [
-    ...(state.re ? ["SITE_RE_LICENSE_NUMBER", "SITE_BROKERAGE_NAME"] : []),
+    ...(state.re
+      ? ["SITE_RE_LICENSE_NUMBER", "SITE_BROKERAGE_NAME", "SITE_BROKERAGE_OFFICE_ADDRESS"]
+      : []),
     ...(state.mlo ? ["SITE_COMPANY_NMLS_ID", "SITE_LENDER_NAME"] : []),
     ...(state.notary ? ["SITE_NOTARY_COMMISSION_NUMBER"] : []),
   ]
   return required.filter((name) => (fields[name] ?? "").trim() === "")
 }
+/**
+ * Who provides real estate services. Once RE_LICENSE_LIVE, Utah advertising rules require the
+ * brokerage name and office beside the licensee, so it names Pranay, Equity and its office, and
+ * says Ondo is a platform, not a brokerage. Before that it keeps the original one-line wording.
+ * Shared by the footer, the Markdown twins (LLMS_DISCLOSURES_BLOCK) and the arrival pages.
+ */
+export function realEstateServicesDisclosure(
+  live: boolean = RE_LICENSE_LIVE,
+  brokerage: { name: string; officeAddress: string } = {
+    name: SITE_BROKERAGE_NAME,
+    officeAddress: SITE_BROKERAGE_OFFICE_ADDRESS,
+  },
+): string {
+  if (!live) return "Real estate services provided by Ondo Real Estate."
+  return `Real estate services are provided by Pranay Reddy Aleti, a Utah licensed real estate sales agent with ${brokerage.name}, ${brokerage.officeAddress}. Ondo Real Estate is the name of my platform and is not a real estate brokerage.`
+}
+
 export const NMLS_CONSUMER_ACCESS_URL = "https://www.nmlsconsumeraccess.org/"
 /** NMLS Consumer Access record for one individual originator; only linked once MLO_LICENSE_LIVE. */
 export function nmlsConsumerAccessUrl(individualNmlsId: string = SITE_LOAN_OFFICER.nmlsId): string {

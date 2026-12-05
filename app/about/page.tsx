@@ -5,7 +5,16 @@ import SEO from "@/components/seo"
 import { PageBanner } from "@/components/page-banner"
 import { ChatGptBrandIcon, ClaudeBrandIcon } from "@/components/ai-assistant-brand-icons"
 import { generateBreadcrumbJsonLd, generateServiceJsonLd } from "@/lib/seo"
-import { SITE_ADDRESS, SITE_URL, SITE_CLAUDE_ASK_ONDO_URL, SITE_CHATGPT_REFERRAL_URL, pageTitle } from "@/lib/site"
+import {
+  LICENSING,
+  SITE_ADDRESS,
+  SITE_BROKERAGE_NAME,
+  SITE_PROPERTY_MANAGEMENT_COMPANY,
+  SITE_URL,
+  SITE_CLAUDE_ASK_ONDO_URL,
+  SITE_CHATGPT_REFERRAL_URL,
+  pageTitle,
+} from "@/lib/site"
 import { FOUNDED_YEAR, UTAH_CITIES_SERVED } from "@/lib/social-proof-stats"
 import { DEFAULT_OG_IMAGE_URL, pageCanonicalMetadata } from "@/lib/page-canonical"
 
@@ -31,6 +40,66 @@ const howWeWork = [
   { title: "You can see everything", body: "Owners get a portal with every dollar, repair and lease. Tenants get one place to pay and report." },
   { title: "Fees you can leave", body: "Management is a percentage of collected rent, with no setup fee and 30 days' notice to cancel." },
 ]
+
+/**
+ * Where each service stands, in Pranay's words. Each line reads its own license switch: the
+ * section only appears once the real estate license is live, the mortgage line drops out when the
+ * mortgage license goes live (write its replacement then), and the notary line says the
+ * commission is in progress until NOTARY_COMMISSION_LIVE. Property management names Equity's PM company only once SITE_PROPERTY_MANAGEMENT_COMPANY
+ * is filled in.
+ */
+function serviceStatusLines(): { label: string; text: string }[] {
+  return [
+    { label: "Buying and selling", text: `I'm your agent, licensed with ${SITE_BROKERAGE_NAME}.` },
+    {
+      label: "Property management",
+      text: SITE_PROPERTY_MANAGEMENT_COMPANY
+        ? `handled through ${SITE_PROPERTY_MANAGEMENT_COMPANY}.`
+        : "coming soon for other owners, through Equity's property management team.",
+    },
+    ...(LICENSING.mlo
+      ? []
+      : [
+          {
+            label: "Mortgage",
+            text: "I've passed the mortgage loan originator exam, but my license isn't active yet. Until it is, the loan pages are for learning only.",
+          },
+        ]),
+    {
+      label: "Notary",
+      text: LICENSING.notary
+        ? "remote online notarization as a commissioned notary public."
+        : "my notary commission is in progress, and I'll take notarizations once it's active.",
+    },
+  ]
+}
+
+function WhoYoureWorkingWith() {
+  return (
+    <div className="text-left text-foreground/80">
+      <h2 id="about-founder-heading" className="mb-4 text-center text-3xl font-bold text-foreground">
+        Who you&apos;re working with
+      </h2>
+      <p className="mb-4 text-lg">
+        I&apos;m Pranay Reddy Aleti. I started Ondo in {FOUNDED_YEAR} as a Utah landlord who wanted owning a rental
+        to feel less like guesswork, and I built the software behind it myself.
+      </p>
+      <p className="mb-4 text-lg">
+        In November 2026 I became a licensed Utah real estate agent, and I work out of Equity Real Estate&apos;s
+        Advantage branch in Sandy. When you buy or sell with me, Equity is the brokerage behind the transaction and
+        its broker supervises my work.
+      </p>
+      <p className="mb-2 text-lg">Here&apos;s where each service stands today:</p>
+      <ul className="list-disc space-y-2 pl-6">
+        {serviceStatusLines().map((line) => (
+          <li key={line.label}>
+            <strong className="font-semibold text-foreground">{line.label}:</strong> {line.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function AboutPage() {
   return (
@@ -102,13 +171,19 @@ export default function AboutPage() {
 
       <section className="bg-background py-16" aria-labelledby="about-founder-heading">
         <div className="container mx-auto max-w-3xl px-4 text-center">
-          <h2 id="about-founder-heading" className="mb-4 text-3xl font-bold text-foreground">
-            Who runs Ondo
-          </h2>
-          <p className="text-lg text-foreground/70">
-            Ondo Real Estate is founded and run by Pranay Reddy Aleti, a software engineer who became a Utah
-            homeowner and landlord. The office is at {SITE_ADDRESS}.
-          </p>
+          {LICENSING.re ? (
+            <WhoYoureWorkingWith />
+          ) : (
+            <>
+              <h2 id="about-founder-heading" className="mb-4 text-3xl font-bold text-foreground">
+                Who runs Ondo
+              </h2>
+              <p className="text-lg text-foreground/70">
+                Ondo Real Estate is founded and run by Pranay Reddy Aleti, a software engineer who became a Utah
+                homeowner and landlord. The office is at {SITE_ADDRESS}.
+              </p>
+            </>
+          )}
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild>
               <Link href="/contact/">Contact us</Link>
