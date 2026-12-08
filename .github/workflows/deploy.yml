@@ -113,6 +113,9 @@ jobs:
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
           # Supabase project origin: CSP connect-src and preconnect hints. Unset leaves them off.
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          # Cloudflare Turnstile site key for the /go/ Instagram lead form (public by design). Unset
+          # means the form shows a call/text fallback instead of collecting leads.
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           # Error reporting is deliberately off. To turn it on, add a repository variable
           # NEXT_PUBLIC_SENTRY_DSN (public by design), set it here, and update the privacy policy
           # first: the SDK sends error details and page URLs to Sentry. Unset means the SDK is never loaded

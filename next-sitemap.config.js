@@ -348,7 +348,10 @@ module.exports = {
     // Example stories were removed (unverifiable); the page is a noindex notice.
     '/about/testimonials',
     '/about/testimonials/',
-    // QR short links redirect to /links; the contact card is a file, not a page.
+    // QR short links redirect to /links; the contact card is a file, not a page. /go/ is the
+    // noindex Instagram hub and /go/post/ the noindex landing shell (lib/go-funnel.ts).
+    '/go',
+    '/go/',
     '/go/*',
     '/go/**',
     // City pricing pages redirect to /property-management/<city>/#fees (noindex stubs).

@@ -6,6 +6,8 @@
  *
  * /go/<placement>/ (lib/qr-placements.ts) are the printed QR short links. They only redirect to
  * /links, so they match by prefix and ship no chrome: on cellular every extra byte delays the hop.
+ * /go/ (Instagram hub) and /go/<code>/ (post landing pages, lib/go-funnel.ts) share the prefix and
+ * draw their own compact header and footer (components/go/go-frame.tsx).
  */
 const STANDALONE_ROUTES: readonly string[] = ["/links"]
 const STANDALONE_PREFIXES: readonly string[] = ["/go"]

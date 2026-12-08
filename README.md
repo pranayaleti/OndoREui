@@ -47,6 +47,7 @@ Analytics and pixel IDs are optional and are no-ops when blank. Never put server
 - `lib/` site constants (`site.ts`), SEO helpers (`seo.ts`), the API client for lead forms (`leads-api.ts`), analytics, attribution.
 - `test/edge-lead-schemas.ts` a parity copy of the request schemas the Edge API enforces; the form tests validate payloads against it so a form can never send a shape the API rejects.
 - `tests/` Playwright suites; `scripts/` build-time generators and checks.
+- `app/go/` Instagram funnel: `/go/` hub, `/go/post/` landing shell for `/go/<code>/` (Cloudflare rewrite), plus `app/go/[placement]` for printed QR codes. Logic in `lib/go-funnel.ts`, UI in `components/go/`, backend in the `lead-capture` and `notify` Edge Functions. Setup and test checklist: [OndoREBackend docs/instagram-lead-engine.md](../OndoREBackend/docs/instagram-lead-engine.md).
 
 ## Testing
 
